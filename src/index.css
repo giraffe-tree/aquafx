@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+SC:wght@600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* 深海 × 流体艺术：全站默认暗色深海基调 */
+  :root {
+    --background: 204 64% 5%;
+    --foreground: 180 22% 94%;
+    --card: 203 52% 8%;
+    --card-foreground: 180 22% 94%;
+    --popover: 203 52% 8%;
+    --popover-foreground: 180 22% 94%;
+    --primary: 172 72% 46%;
+    --primary-foreground: 200 70% 7%;
+    --secondary: 202 42% 14%;
+    --secondary-foreground: 180 30% 88%;
+    --muted: 202 38% 13%;
+    --muted-foreground: 196 16% 60%;
+    --accent: 174 48% 16%;
+    --accent-foreground: 166 64% 82%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 200 36% 17%;
+    --input: 200 36% 20%;
+    --ring: 172 72% 46%;
+    --radius: 0.625rem;
+    --sidebar-background: 204 55% 7%;
+    --sidebar-foreground: 180 22% 90%;
+    --sidebar-primary: 172 72% 46%;
+    --sidebar-primary-foreground: 200 70% 7%;
+    --sidebar-accent: 202 42% 14%;
+    --sidebar-accent-foreground: 180 30% 88%;
+    --sidebar-border: 200 36% 17%;
+    --sidebar-ring: 172 72% 46%;
+  }
+
+  /* 兼容显式 .dark 用法：与根变量同为深海主题 */
+  .dark {
+    --background: 204 64% 5%;
+    --foreground: 180 22% 94%;
+    --card: 203 52% 8%;
+    --card-foreground: 180 22% 94%;
+    --popover: 203 52% 8%;
+    --popover-foreground: 180 22% 94%;
+    --primary: 172 72% 46%;
+    --primary-foreground: 200 70% 7%;
+    --secondary: 202 42% 14%;
+    --secondary-foreground: 180 30% 88%;
+    --muted: 202 38% 13%;
+    --muted-foreground: 196 16% 60%;
+    --accent: 174 48% 16%;
+    --accent-foreground: 166 64% 82%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 200 36% 17%;
+    --input: 200 36% 20%;
+    --ring: 172 72% 46%;
+    --sidebar-background: 204 55% 7%;
+    --sidebar-foreground: 180 22% 90%;
+    --sidebar-primary: 172 72% 46%;
+    --sidebar-primary-foreground: 200 70% 7%;
+    --sidebar-accent: 202 42% 14%;
+    --sidebar-accent-foreground: 180 30% 88%;
+    --sidebar-border: 200 36% 17%;
+    --sidebar-ring: 172 72% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family:
+      'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+      system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: hsl(172 72% 46% / 0.28);
+    color: hsl(166 80% 92%);
+  }
+}
+
+@layer components {
+  /* 展示用衬线大字（中文宋体衬线 + 拉丁优雅衬线） */
+  .font-display {
+    font-family:
+      'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  }
+
+  /* 竖排文字（hero 侧饰） */
+  .text-vertical {
+    writing-mode: vertical-rl;
+    letter-spacing: 0.5em;
+  }
+
+  /* 玻璃拟态面板：半透明深海底 + 顶部一线水光 */
+  .glass-panel {
+    position: relative;
+    border: 1px solid hsl(190 40% 60% / 0.12);
+    background: linear-gradient(
+      160deg,
+      hsl(200 55% 12% / 0.62),
+      hsl(205 60% 7% / 0.72)
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .glass-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(172 80% 65% / 0.5),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  /* 水波卡片：hover 时一圈水色光晕自中心推开（纯 CSS transform/opacity，GPU 合成即可） */
+  .water-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+  .water-card:hover {
+    transform: translateY(-4px);
+    border-color: hsl(172 72% 55% / 0.35);
+    box-shadow:
+      0 12px 40px -12px hsl(190 90% 50% / 0.22),
+      0 0 0 1px hsl(172 72% 55% / 0.12);
+  }
+  .water-card::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 160%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    transform: translate(-50%, -50%) scale(0);
+    background: radial-gradient(
+      circle,
+      hsl(172 80% 60% / 0.14) 0%,
+      hsl(190 80% 55% / 0.07) 45%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition:
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.9s ease;
+    pointer-events: none;
+  }
+  .water-card:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  /* 焦散水纹背景：几层低透明径向渐变叠加出的程序感亮网 */
+  .caustics-bg {
+    background-image:
+      radial-gradient(ellipse 42% 30% at 22% 18%, hsl(172 80% 55% / 0.08), transparent 70%),
+      radial-gradient(ellipse 36% 28% at 78% 12%, hsl(200 85% 60% / 0.07), transparent 70%),
+      radial-gradient(ellipse 50% 34% at 55% 88%, hsl(160 70% 45% / 0.06), transparent 70%),
+      radial-gradient(ellipse 24% 20% at 85% 72%, hsl(186 90% 62% / 0.05), transparent 70%);
+  }
+
+  /* 深海光晕块（hero 装饰） */
+  .aqua-glow {
+    background: radial-gradient(
+      closest-side,
+      hsl(172 85% 55% / 0.16),
+      hsl(200 90% 50% / 0.06) 55%,
+      transparent 75%
+    );
+    filter: blur(2px);
+  }
+}
+
+@layer utilities {
+  /* 缓慢浮沉（装饰性，尊重减弱动态偏好） */
+  @keyframes drift-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  .animate-drift {
+    animation: drift-y 9s ease-in-out infinite;
+  }
+
+  /* 标题水光渐变缓慢流动 */
+  @keyframes tide-shift {
+    0%,
+    100% {
+      background-position: 0% 30%;
+    }
+    50% {
+      background-position: 100% 70%;
+    }
+  }
+  .animate-tide {
+    background-size: 220% 220%;
+    animation: tide-shift 10s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-drift,
+    .animate-tide {
+      animation: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

@@ -1,0 +1,4 @@
+/* 全幅应用容器：页面自身负责内边距与居中（Home / DemoPage 均为全屏布局） */
+#root {
+  min-height: 100vh;
+}
